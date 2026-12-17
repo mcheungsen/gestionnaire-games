@@ -1,0 +1,20 @@
+{
+  "name": "projet-ts",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend",
+    "shared"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w shared",
+    "dev:shared": "npm run dev -w shared",
+    "dev:back": "npm run start:dev -w backend",
+    "dev:front": "npm run dev -w frontend"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "better-sqlite3": true
+  }
+}
