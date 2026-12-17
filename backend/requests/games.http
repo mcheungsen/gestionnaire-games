@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:3001
+
+### Récupérer tous les jeux
+GET {{baseUrl}}/games
+
+### Récupérer un jeu
+GET {{baseUrl}}/games/1
+
+### Créer un jeu
+POST {{baseUrl}}/games
+Content-Type: application/json
+
+{
+  "title": "Minecraft",
+  "description": "Jeu de construction et de survie",
+  "status": "playing",
+  "progression": 50,
+  "rating": 8,
+  "playtime": 120,
+  "platformId": 1,
+  "genreIds": [1, 2]
+}
+
+@gameId = 5
+
+### Modifier la progression
+PATCH {{baseUrl}}/games/{{gameId}}
+Content-Type: application/json
+
+{
+  "progression": 85
+}
+
+### Modifier le statut et le temps de jeu
+PATCH {{baseUrl}}/games/{{gameId}}
+Content-Type: application/json
+
+{
+  "status": "completed",
+  "progression": 100,
+  "playtime": 3600
+}
+
+### Modifier les genres
+PATCH {{baseUrl}}/games/{{gameId}}
+Content-Type: application/json
+
+{
+  "genreIds": [1, 3]
+}
+
+### Retirer la note
+PATCH {{baseUrl}}/games/{{gameId}}
+Content-Type: application/json
+
+{
+  "rating": null
+}
+
+### Tester une modification invalide
+PATCH {{baseUrl}}/games/{{gameId}}
+Content-Type: application/json
+
+{
+  "progression": 150
+}
+
+### Supprimer le jeu de test
+DELETE {{baseUrl}}/games/{{gameId}}
