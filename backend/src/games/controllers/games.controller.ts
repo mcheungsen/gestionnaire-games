@@ -1,48 +1,71 @@
 import {
-  Controller,
-  Get,
-  Post,
   Body,
+  ClassSerializerInterceptor,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
   Param,
   ParseIntPipe,
-  Delete,
-  HttpCode,
-  HttpStatus
+  Patch,
+  Post,
+  UseInterceptors,
 } from '@nestjs/common';
 
-import type { GameDto, GameSummaryDto } from '@projet/shared';
+import {
+  GamePresenter,
+  GameListPresenter,
+} from '@projet/shared';
+
 import { GamesService } from '../services/games.service.js';
-import { Patch } from '@nestjs/common';
-import { UpdateGameInput } from '../inputs/update-game.input.js';
 import { CreateGameInput } from '../inputs/create-game.input.js';
+import { UpdateGameInput } from '../inputs/update-game.input.js';
+
+import { toPresenter } from '../../common/utils/to-presenter.util.js';
 
 @Controller('games')
+@UseInterceptors(ClassSerializerInterceptor)
 export class GamesController {
   constructor(
     private readonly gamesService: GamesService,
-  ) { }
+  ) {}
 
   @Get()
-  findAll(): Promise<GameSummaryDto[]> {
-    return this.gamesService.findAll();
+  async findAll(): Promise<GameListPresenter[]> {
+    const games = await this.gamesService.findAll();
+
+    return games.map(game =>
+      toPresenter(GameListPresenter, game),
+    );
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number): Promise<GameDto> {
-    return this.gamesService.findOne(id);
+  async findOne(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<GamePresenter> {
+    const game = await this.gamesService.findOne(id);
+
+    return toPresenter(GamePresenter, game);
   }
 
   @Post()
-  create(@Body() input: CreateGameInput): Promise<GameDto> {
-    return this.gamesService.create(input);
+  async create(
+    @Body() input: CreateGameInput,
+  ): Promise<GamePresenter> {
+    const game = await this.gamesService.create(input);
+
+    return toPresenter(GamePresenter, game);
   }
 
   @Patch(':id')
-  update(
+  async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() input: UpdateGameInput,
-  ): Promise<GameDto> {
-    return this.gamesService.update(id, input);
+  ): Promise<GamePresenter> {
+    const game = await this.gamesService.update(id, input);
+
+    return toPresenter(GamePresenter, game);
   }
 
   @Delete(':id')
@@ -52,5 +75,4 @@ export class GamesController {
   ): Promise<void> {
     return this.gamesService.remove(id);
   }
-
 }

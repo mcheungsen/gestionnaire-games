@@ -1,50 +1,52 @@
-import { GameStatus } from '../enums/game-status.enum.js';
+import { Expose } from 'class-transformer';
+
 import type { GameDto } from '../dtos/game.dto.js';
-import { GAME_STATUS_LABELS } from './game-status.labels.js';
+import type { GenreDto } from '../dtos/genre.dto.js';
 
-export class GamePresenter {
-  readonly id: number;
-  readonly title: string;
-  readonly description: string;
-  readonly status: GameStatus;
-  readonly statusLabel: string;
-  readonly progression: number;
-  readonly progressionLabel: string;
-  readonly ratingLabel: string;
-  readonly playtimeLabel: string;
-  readonly platform: string;
-  readonly genres: string[];
+import { GameListPresenter } from './game-list.presenter.js';
 
-  constructor(game: GameDto) {
-    this.id = game.id;
-    this.title = game.title;
-    this.description = game.description ?? 'Aucune description';
-    this.status = game.status;
-    this.statusLabel = GAME_STATUS_LABELS[game.status];
-    this.progression = game.progression;
-    this.progressionLabel = `${game.progression} %`;
-    this.ratingLabel = this.formatRating(game.rating);
-    this.playtimeLabel = this.formatPlaytime(game.playtime);
-    this.platform = game.platform.name;
-    this.genres = game.genres.map((genre) => genre.name);
+export class GamePresenter
+  extends GameListPresenter
+  implements GameDto
+{
+  @Expose()
+  description!: string | null;
+
+  @Expose()
+  playtime!: number;
+
+  @Expose()
+  genres!: GenreDto[];
+
+  @Expose()
+  createdAt!: string;
+
+  @Expose()
+  updatedAt!: string;
+
+  @Expose({ toPlainOnly: true })
+  get descriptionLabel(): string {
+    return this.description ?? 'Aucune description';
   }
 
-  private formatRating(rating: number | null): string {
-    return rating === null ? 'Non noté' : `${rating}/10`;
+  @Expose({ toPlainOnly: true })
+  get genreLabels(): string[] {
+    return this.genres.map(genre => genre.name);
   }
 
-  private formatPlaytime(minutes: number): string {
-    const hours: number = Math.floor(minutes / 60);
-    const remainingMinutes: number = minutes % 60;
+  @Expose({ toPlainOnly: true })
+  get playtimeLabel(): string {
+    const hours = Math.floor(this.playtime / 60);
+    const minutes = this.playtime % 60;
 
     if (hours === 0) {
-      return `${remainingMinutes} min`;
+      return `${minutes} min`;
     }
 
-    if (remainingMinutes === 0) {
+    if (minutes === 0) {
       return `${hours} h`;
     }
 
-    return `${hours} h ${remainingMinutes} min`;
+    return `${hours} h ${minutes} min`;
   }
 }

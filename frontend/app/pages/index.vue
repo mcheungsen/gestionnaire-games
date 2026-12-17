@@ -1,9 +1,7 @@
-<script setup lang="ts">
-import { GameListPresenter } from '@projet/shared'
-
+<script setup lang = "ts" >
 import type {
     GameStatus,
-    GameSummaryDto,
+    GameListPresenter,
     PlatformDto,
 } from '@projet/shared'
 
@@ -18,7 +16,7 @@ const {
     data: games,
     status,
     error,
-} = await useAsyncData<GameSummaryDto[]>(
+} = await useAsyncData<GameListPresenter[]>(
     'games',
     () => gamesApi.findAll(),
     { default: () => [] },
@@ -33,30 +31,24 @@ const {
     { default: () => [] },
 )
 
-const presentedGames = computed<GameListPresenter[]>(() =>
-    games.value.map(game => new GameListPresenter(game)),
-)
-
 const filteredGames = computed<GameListPresenter[]>(() => {
     const query = search.value.trim().toLowerCase()
 
-    return games.value
-        .filter((game) => {
-            const matchesSearch = game.title
-                .toLowerCase()
-                .includes(query)
+    return games.value.filter((game) => {
+        const matchesSearch = game.title
+            .toLowerCase()
+            .includes(query)
 
-            const matchesStatus =
-                selectedStatus.value === ''
-                || game.status === selectedStatus.value
+        const matchesStatus =
+            selectedStatus.value === ''
+            || game.status === selectedStatus.value
 
-            const matchesPlatform =
-                selectedPlatform.value === null
-                || game.platform.id === selectedPlatform.value
+        const matchesPlatform =
+            selectedPlatform.value === null
+            || game.platform.id === selectedPlatform.value
 
-            return matchesSearch && matchesStatus && matchesPlatform
-        })
-        .map(game => new GameListPresenter(game))
+        return matchesSearch && matchesStatus && matchesPlatform
+    })
 })
 </script>
 
@@ -88,7 +80,7 @@ const filteredGames = computed<GameListPresenter[]>(() => {
             </p>
 
             <template v-else>
-                <GameStats :games="presentedGames" />
+                <GameStats :games="games" />
 
                 <section class="mt-10">
                     <h2 class="mb-5 text-2xl font-semibold">

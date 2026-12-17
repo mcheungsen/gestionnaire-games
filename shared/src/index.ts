@@ -11,3 +11,7 @@ export type { GameSummaryDto } from './dtos/game-summary.dto.js';
 export { GamePresenter } from './presenters/game.presenter.js';
 export { GameListPresenter } from './presenters/game-list.presenter.js';
 export { GAME_STATUS_LABELS } from './presenters/game-status.labels.js';
+
+export type { Class } from './types/class.type.js';
+export type { ApiError } from './types/api-error.type.js';
+export { isApiError } from './guards/is-api-error.guard.js';
