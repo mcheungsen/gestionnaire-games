@@ -67,3 +67,9 @@ Content-Type: application/json
 
 ### Supprimer le jeu de test
 DELETE {{baseUrl}}/games/{{gameId}}
+
+### Récupérer les genres
+GET {{baseUrl}}/genres
+
+### Récupérer les plateformes
+GET {{baseUrl}}/platforms

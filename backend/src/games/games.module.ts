@@ -5,6 +5,10 @@ import { Genre } from './entities/genre.entity.js';
 import { Platform } from './entities/platform.entity.js';
 import { GamesService } from './services/games.service.js';
 import { GamesController } from './controllers/games.controller.js';
+import { GenresService } from './services/genres.service.js';
+import { PlatformsService } from './services/platforms.service.js';
+import { GenresController } from './controllers/genres.controller.js';
+import { PlatformsController } from './controllers/platforms.controller.js';
 
 @Module({
   imports: [
@@ -14,7 +18,7 @@ import { GamesController } from './controllers/games.controller.js';
       Platform,
     ]),
   ],
-  providers: [GamesService],
-  controllers: [GamesController],
+  providers: [GamesService, GenresService, PlatformsService],
+  controllers: [GamesController, GenresController, PlatformsController],
 })
 export class GamesModule {}
